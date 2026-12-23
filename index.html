@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tense Quiz – চাকরি পরীক্ষা</title>
+<meta name="claude:search" content="A Bangla and English Tense MCQ practice exam for government job tests. The person enters their name, answers 50 questions, and gets a score with a rule-based explanation for each wrong answer. Looks like a simple mobile-friendly quiz page.">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--tx:#1f1d1a;--mut:#6b665f;--ac:#c2410c;--ok:#15803d;--bad:#b91c1c;--bd:#e5e0d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#211e1b;--tx:#f0ece6;--mut:#a39d94;--ac:#fb923c;--ok:#4ade80;--bad:#f87171;--bd:#38332e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171513;--card:#211e1b;--tx:#f0ece6;--mut:#a39d94;--ac:#fb923c;--ok:#4ade80;--bad:#f87171;--bd:#38332e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Noto Sans Bengali","Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0}
+input[type=text]{width:100%;padding:12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:10px;width:100%}
+.q{font-weight:600;margin-bottom:8px}
+label{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.score{font-size:2rem;font-weight:700;color:var(--ac)}
+.bad{border-left:4px solid var(--bad)}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.exp{color:var(--mut);margin-top:6px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Tense Quiz – সেট ১–২</h1>
+<div id="start" class="card">
+<p>১১–২০ গ্রেডের চাকরি পরীক্ষার স্টাইলে ৫০টি প্রশ্ন। শেষে স্কোর ও ভুলগুলোর ব্যাখ্যা দেখাবে।</p>
+<input id="name" type="text" placeholder="আপনার নাম লিখুন" autocomplete="off">
+<button id="go">পরীক্ষা শুরু করুন</button>
+</div>
+<div id="quiz" class="hide"></div>
+<div id="result" class="hide"></div>
+</main>
+<script>
+var D=[
+["He ___ to school every day.","goes",["go","is going","went"],"every day = Present Indefinite। He (তৃতীয় পুরুষ একবচন) এর সাথে verb+s/es → goes।"],
+["The sun ___ in the east.","rises",["rose","is rising","has risen"],"চিরসত্য/বৈজ্ঞানিক সত্য সবসময় Present Indefinite → rises।"],
+["I ___ for you since morning.","have been waiting",["wait","am waiting","had waited"],"since + সময়, কাজ এখনও চলছে → Present Perfect Continuous (have/has been + ing)।"],
+["She ___ her homework when I called her.","was doing",["did","has done","is doing"],"অতীতে চলমান কাজের মাঝে আরেকটি কাজ ঘটলে চলমান কাজ Past Continuous (was/were + ing)।"],
+["By the time we reached, the train ___.","had left",["left","has left","was leaving"],"By the time + Past Indefinite হলে আগের কাজ Past Perfect (had + V3)।"],
+["I ___ him last week.","met",["have met","meet","had been meeting"],"last week/yesterday/ago = নির্দিষ্ট অতীত সময় → Past Indefinite। Present Perfect এর সাথে এগুলো বসে না।"],
+["They ___ here for ten years.","have lived",["lived","are living","live"],"for + সময়ের পরিমাণ, কাজ এখনও চলছে → Present Perfect (have/has + V3)।"],
+["The teacher said that the earth ___ round the sun.","moves",["moved","had moved","was moving"],"Reported speech এ চিরসত্য থাকলে tense বদলায় না, Present Indefinite ই থাকে।"],
+["I wish I ___ a bird.","were",["am","was","will be"],"Wish এর পরে অবাস্তব ইচ্ছায় সব subject এর সাথে were বসে (Past Subjunctive)।"],
+["I ___ my homework already.","have finished",["finished","finish","am finishing"],"already/just/yet/ever/never থাকলে সাধারণত Present Perfect (have/has + V3)।"],
+["Look! The boy ___ in the river.","is swimming",["swims","swam","has swum"],"Look!/Listen!/now থাকলে Present Continuous (is/am/are + ing)।"],
+["He had finished his work before I ___.","came",["come","had come","was coming"],"before এর আগের কাজ Past Perfect, পরের কাজ Past Indefinite → came।"],
+["While I was walking, it ___ to rain.","began",["begin","had begun","is beginning"],"While + Past Continuous হলে অপর clause এ Past Indefinite বসে → began।"],
+["I ___ him since 2010.","have known",["know","knew","am knowing"],"since + সময়, কাজ চলছে → Perfect। know একটি stative verb, তাই Continuous হয় না → have known।"],
+["I ___ to Dhaka next week.","shall go",["went","have gone","was going"],"next week = ভবিষ্যৎ → Future Indefinite (shall/will + V1)। I এর সাথে shall।"],
+["Hardly had he reached the station ___ the train started.","when",["than","then","because"],"Hardly/Scarcely এর সাথে when/before বসে। than বসে No sooner এর সাথে।"],
+["No sooner had I seen him ___ I ran away.","than",["when","then","before"],"No sooner এর সাথে সবসময় than বসে।"],
+["He ___ in Dhaka for five years before he moved to Khulna.","had lived",["lives","has lived","was living"],"before এর পরে Past Indefinite (moved) থাকলে আগের কাজ Past Perfect → had lived।"],
+["By next month, I ___ the course.","shall have completed",["shall complete","have completed","will be completing"],"By + ভবিষ্যৎ সময় = Future Perfect (shall/will have + V3)।"],
+["The patient ___ before the doctor arrived.","had died",["died","has died","was dying"],"before এর পরে Past Indefinite থাকলে আগের কাজ Past Perfect → had died।"],
+["Rahim ___ a letter now.","is writing",["writes","wrote","has written"],"now/at present = Present Continuous। Rahim একবচন, তাই is writing।"],
+["He said, “I am ill.” Indirect: He said that he ___ ill.","was",["is","has been","will be"],"Reporting verb অতীত হলে Direct এর am/is/are Indirect এ was/were হয়।"],
+["Water ___ at 100°C.","boils",["boiled","is boiling","has boiled"],"বৈজ্ঞানিক সত্য = Present Indefinite। Water একবচন, তাই boils।"],
+["I have never ___ such a beautiful place.","seen",["saw","see","seeing"],"have/has এর পরে verb এর V3 বসে। see এর V3 = seen।"],
+["Choose the correct sentence.","She has been reading since morning.",["She is reading since morning.","She was reading since morning.","She reads since morning."],"since + সময় এর সাথে Present Perfect Continuous (has been + ing) বসে। Present Continuous বা Indefinite বসে না।"],
+["If it rains, I ___ at home.","shall stay",["stayed","would have stayed","am staying"],"If + Present Indefinite হলে main clause এ shall/will + V1 (Conditional Type 1)।"],
+["If I were rich, I ___ a car.","would buy",["will buy","bought","shall buy"],"If + Past (were) হলে main clause এ would + V1 (Type 2)।"],
+["If he had worked hard, he ___ the exam.","would have passed",["would pass","will pass","had passed"],"If + Past Perfect হলে would have + V3 (Type 3)।"],
+["I will call you when he ___.","comes",["will come","came","shall come"],"when/before/after/as soon as এর clause এ ভবিষ্যৎ বোঝালেও Present Indefinite বসে।"],
+["Wait here until I ___ back.","come",["will come","came","shall come"],"until এর clause এ ভবিষ্যৎ বোঝাতে Present Indefinite বসে, will বসে না।"],
+["He ___ the book for two hours.","has been reading",["reads","is reading","was reading"],"for + সময়ের পরিমাণ, কাজ এখনও চলছে → Present Perfect Continuous।"],
+["It ___ since last night.","has been raining",["is raining","rained","rains"],"since + সময়, কাজ এখনও চলছে → has been + ing।"],
+["I ___ for him for two hours when he arrived.","had been waiting",["have been waiting","waited","am waiting"],"অতীতের নির্দিষ্ট সময় পর্যন্ত চলা কাজ + পরে Past Indefinite → Past Perfect Continuous (had been + ing)।"],
+["He ___ for the job last month.","applied",["has applied","applies","had been applying"],"last month = নির্দিষ্ট অতীত → Past Indefinite।"],
+["Choose the correct sentence.","He goes to school daily.",["He go to school daily.","He is go to school daily.","He going to school daily."],"daily = Present Indefinite, তৃতীয় পুরুষ একবচনে verb+s/es → goes।"],
+["I ___ to him yesterday.","spoke",["have spoken","speak","am speaking"],"yesterday = নির্দিষ্ট অতীত → Past Indefinite (V2)।"],
+["The Padma Bridge ___ in 2022.","was opened",["is opened","has been opened","opens"],"in 2022 = নির্দিষ্ট অতীত, কর্ম বাচ্য → was/were + V3।"],
+["He said that he ___ to Dhaka the next day.","would go",["will go","went","goes"],"Reporting verb অতীত হলে Direct এর will → would; tomorrow → the next day।"],
+["As soon as the bell rang, the students ___ the class.","left",["leave","would leave","are leaving"],"As soon as এর অতীত clause এর সাথে অপর clause ও Past Indefinite।"],
+["He used to ___ early.","get up",["gets up","got up","getting up"],"used to + V1 = অতীতের অভ্যাস।"],
+["She is used to ___ early.","getting up",["get up","got up","gets up"],"be used to + V-ing = অভ্যস্ত।"],
+["I would rather ___ at home.","stay",["stayed","to stay","staying"],"would rather + V1 (to ছাড়া)।"],
+["It is high time we ___ the work.","started",["start","will start","have started"],"It is high time + subject + Past Indefinite।"],
+["He ___ a letter when I entered the room.","was writing",["wrote","has written","writes"],"অতীতে চলমান কাজের মাঝে আরেকটি কাজ ঘটলে → Past Continuous।"],
+["The sun had set when we ___ home.","reached",["reach","have reached","had reached"],"had set আগে ঘটেছে, তাই পরের কাজ Past Indefinite → reached।"],
+["He is going to ___ a house.","build",["built","building","builds"],"be going to + V1 = পরিকল্পিত ভবিষ্যৎ কাজ।"],
+["It is ten years since my father ___.","died",["dies","has died","was dying"],"since এর পরের clause এ Past Indefinite বসে।"],
+["I have been living here ___ 2005.","since",["for","from","in"],"নির্দিষ্ট সময়ের বিন্দুর (2005) আগে since বসে।"],
+["I have been working here ___ five years.","for",["since","from","at"],"সময়ের পরিমাণের (five years) আগে for বসে।"],
+["Choose the correct sentence.","He has been ill since Monday.",["He is ill since Monday.","He was ill since Monday.","He has been ill from Monday."],"since + সময়ের বিন্দু এর সাথে Perfect Tense বসে।"]
+];
+var S=[],user="";
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function start(){
+ var n=$("name").value.trim();
+ if(!n){$("name").focus();return}
+ user=n;S=D.map(function(d){return{q:d[0],c:d[1],o:sh([d[1]].concat(d[2])),e:d[3]}});
+ var h="";
+ S.forEach(function(s,i){
+  h+='<div class="card"><div class="q">'+(i+1)+'. '+esc(s.q)+'</div>';
+  s.o.forEach(function(o,k){h+='<label><input type="radio" name="q'+i+'" value="'+k+'"> '+esc(o)+'</label>'});
+  h+='</div>';
+ });
+ h+='<button id="sub">জমা দিন ও ফলাফল দেখুন</button>';
+ $("quiz").innerHTML=h;
+ $("start").className="hide";$("quiz").className="";
+ $("sub").onclick=finish;
+ window.scrollTo(0,0);
+}
+function finish(){
+ var sc=0,w="";
+ S.forEach(function(s,i){
+  var r=document.querySelector('input[name="q'+i+'"]:checked');
+  var a=r?s.o[+r.value]:null;
+  if(a===s.c){sc++}else{
+   w+='<div class="card bad"><div class="q">'+(i+1)+'. '+esc(s.q)+'</div>'+
+   '<div class="no">আপনার উত্তর: '+(a?esc(a):"উত্তর দেননি")+'</div>'+
+   '<div class="ok">সঠিক উত্তর: '+esc(s.c)+'</div>'+
+   '<div class="exp">'+esc(s.e)+'</div></div>';
+  }
+ });
+ var p=Math.round(sc/S.length*100);
+ $("result").innerHTML='<div class="card"><div>'+esc(user)+', আপনার ফলাফল</div><div class="score">'+sc+' / '+S.length+' ('+p+'%)</div>'+
+ '<div>'+(sc===S.length?"চমৎকার, সবগুলো সঠিক!":"ভুল "+(S.length-sc)+"টির ব্যাখ্যা নিচে দেওয়া হলো।")+'</div></div>'+w+
+ '<button id="again">আবার পরীক্ষা দিন</button>';
+ $("quiz").className="hide";$("result").className="";
+ $("again").onclick=function(){$("result").className="hide";$("quiz").innerHTML="";start()};
+ window.scrollTo(0,0);
+}
+$("go").onclick=start;
+$("name").addEventListener("keydown",function(e){if(e.key==="Enter")start()});
+</script>
+</body>
+</html>
